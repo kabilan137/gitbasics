@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celsius to farenheit converter</title>
+</head>
+<body>
+    <header>
+    <h2> Temperature converter</h2>     
+    </header>
+   <main>
+    <div class="input_container">
+        <label for="input1" id="labelc">Celsius:</label>
+    <input type="text" id="input1" name="input1">
+    <button type="button" onclick="shuffle()">🔀</button>
+    <label for="input2" id="labelf">farenheit:</label>
+    <input type="text" id="input2" name="input2">
+    </div>
+    <button id="cal" type="button" onclick="c()">Calculate</button>
+   </main>
+
+</body>
+<style>
+    *{
+        margin:10px;
+        padding: 20px;
+    }
+    h2{
+        text-align: center;
+    }
+    .input_container{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+    }
+    #cal{
+        margin-top: 20px;
+        margin-left: 600px;
+    }
+</style>
+<script>
+    function shuffle(){
+    const l1=document.getElementById("labelc");
+    const l2=document.getElementById("labelf");
+    const s=document.getElementById("labelc").innerText;
+    l1.innerText=l2.innerText;
+    l2.innerText=s;}
+    function c(){
+        let input1=document.getElementById("input1").value;
+        let input2=document.getElementById("input2");
+        input1=String(input1);
+        if(input1.includes('C')){
+          input1=Number(input1.slice(0,-1));
+         input2.value = "" + (((9/5) * input1) + 32) + "F";
+        }else if(input1.includes('F')){
+             input1=Number(input1.slice(0,-1));
+             input2.value=""+(5/9) * (input1 - 32)+"C";
+        }
+    }
+
+</script>
+</html>

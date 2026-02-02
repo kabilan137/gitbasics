@@ -1,0 +1,21 @@
+.wrapper {
+  display: flex;
+  flex-direction: rows;
+  justify-content: center; 
+  align-items: center;    
+  height: 50vh;
+}
+form{
+  margin: 20px;
+}
+h1{
+  margin-top: 200px;
+    text-align: center;
+}
+button{
+  margin-left: 100px;
+}
+h2{
+  text-align: center;
+}
+
